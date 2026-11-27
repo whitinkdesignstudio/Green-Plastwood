@@ -4717,3 +4717,36 @@ section.v2-stats .v2-stats-grid span { color:#4A5F61; }
     background:linear-gradient(90deg, rgba(248,246,241,.94) 0, rgba(248,246,241,.82) 26%, rgba(248,246,241,.35) 40%, rgba(248,246,241,0) 52%); }
   .v2-hero--banners .v2-bslide-text { z-index:2; }
 }
+
+/* ================= Update 126: hero banners shown in full, tagline on banner 1 ================= */
+/* desktop: banners are 1920 x 701; the slider height follows that shape, so nothing is cut and it is not too tall */
+@media (min-width: 901px) {
+  :root:root:root:root:root:root section.v2-hero--banners .v2-slides { height: min(36.5vw, 760px) !important; min-height: 380px !important; }
+  :root:root:root:root:root:root section.v2-hero--banners .v2-bslide-media img { object-fit: cover !important; object-position: center center !important; }
+  /* text stays in the empty left part of the banner */
+  :root:root:root:root:root:root section.v2-hero--banners .v2-bslide-text > *,
+  :root:root:root:root:root:root:root section.v2-hero--banners .v2-bslide-text > .v2-slide-title { max-width: min(560px, 34vw) !important; }
+  :root:root:root:root:root:root section.v2-hero--banners .v2-slide-title { font-size: clamp(28px, 2.5vw, 46px) !important; }
+  :root:root:root:root:root:root section.v2-hero--banners .v2-bslide-text p { font-size: clamp(14px, 1.05vw, 17px) !important; }
+  :root:root:root:root:root:root:root section.v2-hero--banners .v2-bslide-text > .gp-btns { max-width: min(560px, 36vw) !important; flex-wrap: wrap !important; gap: 10px !important; }
+  :root:root:root:root:root:root:root section.v2-hero--banners .v2-bslide-text.gp-wrap { padding-left: max(5vw, 84px) !important; }
+  :root:root:root:root:root:root section.v2-hero--banners .v2-bslide-text p { text-align: left !important; }
+  /* soft white shade only behind the text, so Daya sir and the product are not faded */
+  :root:root:root:root:root .v2-hero--banners .v2-bslide--light .v2-bslide-media::after {
+    background: linear-gradient(90deg, rgba(248,246,241,.85) 0, rgba(248,246,241,.6) 26%, rgba(248,246,241,0) 42%) !important; }
+}
+/* banner 1: residential photo, white tagline on a dark teal shade */
+:root:root:root:root:root:root .v2-slide[data-slide="1"] .v2-bslide-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(90deg, rgba(7,41,44,.85) 0%, rgba(7,41,44,.6) 30%, rgba(7,41,44,.1) 55%, rgba(7,41,44,0) 68%) !important;
+}
+:root:root:root:root:root:root:root:root section.v2-hero--banners .v2-slide[data-slide="1"] .v2-bslide-text > .v2-slide-title--hero {
+  color: #fff !important; font-size: clamp(36px, 3.4vw, 60px) !important; line-height: 1.1 !important; font-weight: 400 !important;
+  max-width: min(720px, 44vw) !important; text-shadow: 0 2px 24px rgba(0,0,0,.35) !important;
+}
+:root:root:root:root:root:root:root .v2-slide[data-slide="1"] .v2-slide-title--hero .v2-green { color: #6FDCE4 !important; }
+@media (max-width: 900px) {
+  :root:root:root:root:root:root .v2-slide[data-slide="1"] .v2-bslide-media::after {
+    background: linear-gradient(180deg, rgba(7,41,44,.8) 0%, rgba(7,41,44,.5) 38%, rgba(7,41,44,0) 65%) !important; }
+  :root:root:root:root:root:root:root:root section.v2-hero--banners .v2-slide[data-slide="1"] .v2-bslide-text > .v2-slide-title--hero { font-size: clamp(28px, 7.6vw, 38px) !important; max-width: 100% !important; }
+}

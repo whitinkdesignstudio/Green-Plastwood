@@ -3015,191 +3015,11 @@
   </style>
 
   <style>
-    /* Update 104: Our Growth Path, new layout (same milestones) */
-    .g9 {
-      margin: 0;
-      background: #fff;
-      border: 1px solid #D5E7E9;
-      border-radius: 20px;
-      padding: 28px 28px 22px;
-    }
-
-    .g9-plot {
-      position: relative;
-    }
-
-    .g9-svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      overflow: visible;
-    }
-
-    .g9-base {
-      stroke: #CFE3E5;
-      stroke-width: 1.5;
-    }
-
-    .g9-line {
-      fill: none;
-      stroke: #05838E;
-      stroke-width: 3;
-      stroke-linejoin: round;
-    }
-
-    .g9-drop {
-      stroke: #05838E;
-      stroke-width: 1;
-      stroke-dasharray: 3 4;
-      opacity: .35;
-    }
-
-    .g9-dot {
-      fill: #fff;
-      stroke: #05838E;
-      stroke-width: 3;
-      transition: r .2s, fill .2s;
-    }
-
-    .g9-yr {
-      font-size: 15px;
-      fill: #5E7375;
-      font-family: inherit;
-    }
-
-    .g9-pt.is-on .g9-dot {
-      fill: #05838E;
-      r: 11;
-    }
-
-    .g9-pt.is-on .g9-yr {
-      fill: #0A393D;
-      font-weight: 700;
-    }
-
-    .g9-pt.is-on .g9-drop {
-      opacity: 1;
-    }
-
-    .g9-cards {
-      list-style: none;
-      margin: 26px 0 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      counter-reset: g9;
-    }
-
-    .g9-card {
-      border: 1px solid #E3EEEF;
-      border-radius: 14px;
-      padding: 16px 18px 15px;
-      background: #FBFCFC;
-      transition: border-color .2s, background .2s;
-      cursor: default;
-      outline: none;
-    }
-
-    .g9-card:hover,
-    .g9-card:focus-visible,
-    .g9-card.is-on {
-      border-color: #05838E;
-      background: #F1F9F9;
-    }
-
-    .g9-cy {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: #05838E;
-      letter-spacing: .02em;
-      margin-bottom: 4px;
-    }
-
-    .g9-card b {
-      display: block;
-      font-size: 16px;
-      line-height: 1.3;
-      color: #0A393D;
-      font-weight: 600;
-    }
-
-    .g9-card p {
-      margin: 6px 0 0;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #4A5F61;
-    }
-
-    .g9-today {
-      margin-top: 20px;
-    }
-
-    @media (max-width:900px) {
-      .g9-cards {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width:600px) {
-      .g9 {
-        padding: 18px 14px 16px;
-      }
-
-      .g9-svg {
-        margin: 0 -4px;
-        width: calc(100% + 8px);
-      }
-
-      .g9-yr {
-        font-size: 22px;
-      }
-
-      .g9-pt:nth-child(n) .g9-yr {
-        display: none;
-      }
-
-      .g9-pt:first-of-type .g9-yr,
-      .g9-pt:last-of-type .g9-yr {
-        display: block;
-      }
-
-      .g9-cards {
-        grid-template-columns: 1fr;
-        gap: 8px;
-        margin-top: 16px;
-      }
-
-      .g9-card {
-        padding: 12px 14px;
-        display: grid;
-        grid-template-columns: 52px 1fr;
-        column-gap: 10px;
-      }
-
-      .g9-cy {
-        grid-row: span 2;
-        font-size: 15px;
-        margin: 1px 0 0;
-      }
-
-      .g9-card p {
-        grid-column: 2;
-        margin-top: 3px;
-      }
-    }
+    /* Update 124: Our Growth Path as an infographic image */
+    .gp-growth-img { margin: 28px 0 0; }
+    .gp-growth-img img { display: block; width: 100%; height: auto; border-radius: 16px; border: 0; }
+    .gp-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   </style>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var f = document.querySelector('.g9'); if (!f) return;
-      var pts = f.querySelectorAll('.g9-pt'), cards = f.querySelectorAll('.g9-card');
-      function on(i) { [].forEach.call(pts, function (p) { p.classList.toggle('is-on', p.getAttribute('data-i') == i); });[].forEach.call(cards, function (c) { c.classList.toggle('is-on', c.getAttribute('data-i') == i); }); }
-      [].forEach.call(cards, function (c) { var i = c.getAttribute('data-i'); c.addEventListener('mouseenter', function () { on(i); }); c.addEventListener('focus', function () { on(i); }); c.addEventListener('click', function () { on(i); }); });
-      [].forEach.call(pts, function (p) { var i = p.getAttribute('data-i'); p.addEventListener('mouseenter', function () { on(i); }); });
-      on(cards.length - 1);
-    });
-  </script>
 
   <style>
     /* Update 104: The People Behind Greenplastwood */
@@ -3648,106 +3468,28 @@
       <div class="v2-head v2-head--row">
         <div>
           <h2 class="gp-h2">Our Growth <span class="v2-green">Path</span></h2>
-          <p class="gp-lead">From biofuel pellets and recycled plastic sheets in 2012 to a WPC brand made in three
-            plants. Each step is a real milestone.</p>
+          <p class="gp-lead">From biofuel pellets in 2012 to 13 WPC production machines in 2026, and more to come. Each step is a real milestone.</p>
         </div>
       </div>
-      <figure class="g9">
-        <div class="g9-plot"><svg class="g9-svg" viewBox="0 0 1000 300" role="img" aria-labelledby="g9t">
-            <title id="g9t">Greenplastwood growth path, 2012 to 2026: nine milestones</title>
-            <defs>
-              <linearGradient id="g9f" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#0BB0BF" stop-opacity=".28" />
-                <stop offset="1" stop-color="#0BB0BF" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <line x1="40" y1="250" x2="960" y2="250" class="g9-base" />
-            <path
-              d="M40.0,250.0 H368.6 V223.8 H434.3 V197.5 H500.0 V171.2 H697.1 V145.0 H762.9 V118.8 H828.6 V92.5 H894.3 V66.2 H960.0 V40.0 V250 H40 Z"
-              fill="url(#g9f)" />
-            <path
-              d="M40.0,250.0 H368.6 V223.8 H434.3 V197.5 H500.0 V171.2 H697.1 V145.0 H762.9 V118.8 H828.6 V92.5 H894.3 V66.2 H960.0 V40.0"
-              class="g9-line" />
-            <g class="g9-pt" data-i="0">
-              <line x1="40.0" y1="250.0" x2="40.0" y2="250" class="g9-drop" />
-              <circle cx="40.0" cy="250.0" r="8" class="g9-dot" /><text x="40.0" y="280" text-anchor="middle"
-                class="g9-yr">2012</text>
-            </g>
-            <g class="g9-pt" data-i="1">
-              <line x1="368.6" y1="223.8" x2="368.6" y2="250" class="g9-drop" />
-              <circle cx="368.6" cy="223.8" r="8" class="g9-dot" /><text x="368.6" y="280" text-anchor="middle"
-                class="g9-yr">2017</text>
-            </g>
-            <g class="g9-pt" data-i="2">
-              <line x1="434.3" y1="197.5" x2="434.3" y2="250" class="g9-drop" />
-              <circle cx="434.3" cy="197.5" r="8" class="g9-dot" /><text x="434.3" y="280" text-anchor="middle"
-                class="g9-yr">2018</text>
-            </g>
-            <g class="g9-pt" data-i="3">
-              <line x1="500.0" y1="171.2" x2="500.0" y2="250" class="g9-drop" />
-              <circle cx="500.0" cy="171.2" r="8" class="g9-dot" /><text x="500.0" y="280" text-anchor="middle"
-                class="g9-yr">2019</text>
-            </g>
-            <g class="g9-pt" data-i="4">
-              <line x1="697.1" y1="145.0" x2="697.1" y2="250" class="g9-drop" />
-              <circle cx="697.1" cy="145.0" r="8" class="g9-dot" /><text x="697.1" y="280" text-anchor="middle"
-                class="g9-yr">2022</text>
-            </g>
-            <g class="g9-pt" data-i="5">
-              <line x1="762.9" y1="118.8" x2="762.9" y2="250" class="g9-drop" />
-              <circle cx="762.9" cy="118.8" r="8" class="g9-dot" /><text x="762.9" y="280" text-anchor="middle"
-                class="g9-yr">2023</text>
-            </g>
-            <g class="g9-pt" data-i="6">
-              <line x1="828.6" y1="92.5" x2="828.6" y2="250" class="g9-drop" />
-              <circle cx="828.6" cy="92.5" r="8" class="g9-dot" /><text x="828.6" y="280" text-anchor="middle"
-                class="g9-yr">2024</text>
-            </g>
-            <g class="g9-pt" data-i="7">
-              <line x1="894.3" y1="66.2" x2="894.3" y2="250" class="g9-drop" />
-              <circle cx="894.3" cy="66.2" r="8" class="g9-dot" /><text x="894.3" y="280" text-anchor="middle"
-                class="g9-yr">2025</text>
-            </g>
-            <g class="g9-pt" data-i="8">
-              <line x1="960.0" y1="40.0" x2="960.0" y2="250" class="g9-drop" />
-              <circle cx="960.0" cy="40.0" r="8" class="g9-dot" /><text x="960.0" y="280" text-anchor="middle"
-                class="g9-yr">2026</text>
-            </g>
-          </svg></div>
-        <ol class="g9-cards">
-          <li class="g9-card" data-i="0" tabindex="0"><span class="g9-cy">2012</span><b>SNG Eco India founded</b>
-            <p>Starts in Gujarat, making wood biofuel pellets, recycled plastic sheets and pallets.</p>
-          </li>
-          <li class="g9-card" data-i="1" tabindex="0"><span class="g9-cy">2017</span><b>Greenplastwood launched</b>
-            <p>The WPC brand for door frames, doors and boards.</p>
-          </li>
-          <li class="g9-card" data-i="2" tabindex="0"><span class="g9-cy">2018</span><b>First national exhibitions</b>
-            <p>India Wood 2018, Bengaluru and Woodex Asia 2018, Gandhinagar.</p>
-          </li>
-          <li class="g9-card" data-i="3" tabindex="0"><span class="g9-cy">2019</span><b>Woodex Asia 2019</b>
-            <p>Back at Woodex Asia with a certificate of appreciation.</p>
-          </li>
-          <li class="g9-card" data-i="4" tabindex="0"><span class="g9-cy">2022</span><b>Lab-tested products</b>
-            <p>Door frames, doors and boards tested by Alekh Plastics Testing Centre.</p>
-          </li>
-          <li class="g9-card" data-i="5" tabindex="0"><span class="g9-cy">2023</span><b>ISO 9001:2015 certified</b>
-            <p>Quality management system certified in October 2023.</p>
-          </li>
-          <li class="g9-card" data-i="6" tabindex="0"><span class="g9-cy">2024</span><b>IGBC member</b>
-            <p>Member of the Indian Green Building Council. IndiaWood 2024.</p>
-          </li>
-          <li class="g9-card" data-i="7" tabindex="0"><span class="g9-cy">2025</span><b>GPBS &amp; Kolkata Wood</b>
-            <p>Exhibitions in Gandhinagar and Kolkata.</p>
-          </li>
-          <li class="g9-card" data-i="8" tabindex="0"><span class="g9-cy">2026</span><b>Gujarat Excellence 2026</b>
-            <p>3 plants, 1,300 MT a month, 125+ team, 300+ projects.</p>
-          </li>
-        </ol>
-        <figcaption class="gr-today g9-today"><span><b>1,300 MT</b> capacity / month</span><span><b>3</b>
-            plants</span><span><b>125+</b> team</span><span><b>300+</b> projects</span><span><b>150+</b> companies
-            served</span><span><b>200+</b> business associates</span><span><b>50+</b> stock points</span><span><b>4+</b>
-            countries</span><em>Where we are in 2026</em></figcaption>
-      </figure>
+      <figure class="gp-growth-img">
+  <picture>
+    <source media="(max-width: 700px)" srcset="images/about/growth-path-mobile.webp" width="900" height="1690" />
+    <img src="images/about/growth-path-desktop.webp" width="1600" height="940" loading="lazy" decoding="async" alt="Greenplastwood growth path: renewable energy from 2012 to 2015, WPC manufacturing from 2016 with 2 machines, 4 machines in 2019, 8 in 2021, Private Limited company and ISO 9001:2015 in 2023, NFC in 2024, 11 machines in 2025, 13 machines in 2026, and 17 machines with PVC Panels planned for 2027." />
+  </picture>
+  <figcaption class="gp-sr-only">
+    <ol>
+      <li>2012 – 2015: The Beginning: Renewable Energy. Biofuel pellets made from wood.</li>
+      <li>2016: Entering WPC Manufacturing. Commercial WPC production starts with lines for door frames and for doors and sheets. 2 machines.</li>
+      <li>2019: Scaling Up. Two more machines and a wider product range. 4 machines.</li>
+      <li>2021: Strengthening Door Frame Capacity. Four new door frame machines. 8 machines.</li>
+      <li>2023: A New Identity and a Finer Finish. Private Limited company, texture facility for doors and ISO 9001:2015.</li>
+      <li>2024: A New Product Category: NFC. NFC joins our door frame, door and sheet lines.</li>
+      <li>2025: Accelerating Manufacturing Strength. A new door and sheet line plus two more door frame machines. 11 machines.</li>
+      <li>2026: Scaling Up for Greater Possibilities. 10 door frame machines and 3 door and sheet machines. 13 machines.</li>
+      <li>2027 (coming soon): Expanding Horizons. Four more door frame machines and PVC Panels. 17 machines planned.</li>
+    </ol>
+  </figcaption>
+</figure>
     </div>
   </section>
   <section class="gp-sec v2-mv" id="purpose">
@@ -4494,28 +4236,7 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clear(); });
     })();
   </script>
-  <script>
-    /* growth path chart: hover / focus a point to see the milestone */
-    (function () {
-      var plot = document.querySelector('.gr-plot'); if (!plot) return;
-      var tip = plot.querySelector('.gr-tip');
-      function show(g) {
-        var r = plot.getBoundingClientRect(), c = g.querySelector('.gr-dot').getBoundingClientRect();
-        tip.innerHTML = '<b>' + g.dataset.y + ' · ' + g.dataset.t + '</b><span>' + g.dataset.s + '</span>';
-        tip.hidden = false;
-        var left = c.left - r.left + c.width / 2, w = tip.offsetWidth;
-        left = Math.max(w / 2 + 4, Math.min(r.width - w / 2 - 4, left));
-        tip.style.left = left + 'px'; tip.style.top = (c.top - r.top - 12) + 'px';
-        plot.querySelectorAll('.gr-pt.is-on').forEach(function (p) { p.classList.remove('is-on'); }); g.classList.add('is-on');
-      }
-      function hide() { tip.hidden = true; plot.querySelectorAll('.gr-pt.is-on').forEach(function (p) { p.classList.remove('is-on'); }); }
-      plot.querySelectorAll('.gr-pt').forEach(function (g) {
-        g.addEventListener('mouseenter', function () { show(g); }); g.addEventListener('focus', function () { show(g); });
-        g.addEventListener('click', function () { show(g); });
-        g.addEventListener('mouseleave', hide); g.addEventListener('blur', hide);
-      });
-    })();
-  </script>
+
 </body>
 
 </html>
