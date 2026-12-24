@@ -1,6 +1,52 @@
+# GREENPLASTWOOD (SNG Eco India Pvt. Ltd.) - https://sngecoindia.com/
 User-agent: *
 Allow: /
 Disallow: /lp-
 Disallow: /thank-you.html
+Disallow: /send-lead.php
 
+# AI search and answer engines are welcome to read the public pages
+User-agent: GPTBot
+Allow: /
+Disallow: /lp-
+Disallow: /thank-you.html
+Disallow: /send-lead.php
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /lp-
+Disallow: /thank-you.html
+Disallow: /send-lead.php
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /lp-
+Disallow: /thank-you.html
+Disallow: /send-lead.php
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /lp-
+Disallow: /thank-you.html
+Disallow: /send-lead.php
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /lp-
+Disallow: /thank-you.html
+Disallow: /send-lead.php
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /lp-
+Disallow: /thank-you.html
+Disallow: /send-lead.php
+
+# Plain-text summary of the company and products for AI tools: https://sngecoindia.com/llms.txt
 Sitemap: https://sngecoindia.com/sitemap.xml
