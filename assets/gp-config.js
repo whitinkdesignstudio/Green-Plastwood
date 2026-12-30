@@ -31,7 +31,7 @@ window.GP_CONFIG = {
   // Videos: paste a YouTube link or ID for each slot. Empty = the card opens our YouTube channel.
   youtubeChannel: 'https://www.youtube.com/@greenplastwoodindia',
   videos: {
-    corporate: '',      // Home + Gallery: corporate / brand film
+    corporate: 'qLEoZuiUe30',      // Home + Gallery: corporate / brand film
     factory: '',        // Manufacturing + Gallery: factory walk-through
     installation: '',   // Door Frames page + Gallery: WPC chaukhat installation
     testimonials: '',   // Home: customer testimonials (playlist or video)

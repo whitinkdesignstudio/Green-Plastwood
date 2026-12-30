@@ -344,3 +344,6 @@ img, video, iframe { max-width: 100%; }
   .gpc-gtable--fit .gpc-spec tbody th { width: 38%; }
   .gpc-gtable--fit .gpc-yn { padding: 3px 9px 3px 6px; font-size: 12.5px; }
 }
+
+.gpc-tests--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .gpc-tests--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

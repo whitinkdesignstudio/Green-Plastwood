@@ -148,7 +148,7 @@
       modal.addEventListener('click', function (e) { if (e.target === modal || e.target.classList.contains('gpv-close')) close(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     }
-    modal.querySelector('.gpv-modal-box').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="Greenplastwood video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    modal.querySelector('.gpv-modal-box').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1' + (/^https?:/.test(location.protocol) ? '&origin=' + encodeURIComponent(location.origin) : '') + '" title="Greenplastwood video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
     modal.classList.add('is-open'); document.documentElement.style.overflow = 'hidden';
     if (window.gpTrack) window.gpTrack('video_play', { video_id: id });
   }
